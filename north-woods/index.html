@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Line Through the North Woods</title>
+<meta name="description" content="What building a power line did to 11.6 km of forest in western Maine, measured with lasers and satellites.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2314181c'/><path d='M4 14 12 2' stroke='%23f08a3e' stroke-width='2.5'/></svg>">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="opening">
+  <video muted loop playsinline preload="metadata" poster="media/opening.jpg" aria-hidden="true">
+    <source src="media/opening_small.mp4" type="video/mp4" media="(max-width: 700px)">
+    <source src="media/opening.mp4" type="video/mp4">
+  </video>
+  <div class="opening-text">
+    <h1>The Line Through the North Woods</h1>
+    <p>A power line crosses the forest of western Maine. We used lasers and satellites to measure what building it did to the land.</p>
+  </div>
+  <button class="pause" type="button" aria-pressed="false">Pause video</button>
+</header>
+
+<main id="story">
+  <div class="stage">
+    <div id="map" role="img" aria-label="Map of the power line near Coburn Mountain, Maine. The text beside it describes each view."></div>
+    <p class="year" aria-hidden="true"></p>
+    <p class="loading" role="status"></p>
+    <figure class="walk" aria-label="Side view of the 11.6 km of line">
+      <div class="reading"><span class="km"></span><span class="what"></span></div>
+      <div class="chart">
+        <div class="strips">
+          <div><img src="data/strip_2016.webp" alt="Plant height from above in 2016: forest across most of the strip"><span>2016</span></div>
+          <div><img src="data/strip_2024.webp" alt="Plant height from above in 2024: a clear gap along almost the whole line"><span>2024</span></div>
+        </div>
+        <svg class="side" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="marker"></div>
+      </div>
+      <figcaption><span><i class="k-plants"></i>plants</span><span><i class="k-wires"></i>wires</span><span><i class="k-poles"></i>poles</span><span class="hint">Click to jump along the line</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="cards">
+    <section class="card" data-view="maine">
+      <h2>Western Maine</h2>
+      <p>The orange line is the northern part of the New England Clean Energy Connect, a power line that begins at the Québec border.</p>
+    </section>
+    <section class="card" data-view="area">
+      <h2>11.6 kilometers, measured closely</h2>
+      <p>This is the stretch near Coburn Mountain. Planes scanned it with lasers for the US Geological Survey in 2016, before the line, and again in 2024.</p>
+    </section>
+
+    <section class="card" data-view="sat" data-year="2020">
+      <h2>Summer 2020</h2>
+      <p>Roads and cleared patches already cross this forest. There is no power line yet.</p>
+      <p class="note">Each picture combines a summer of Sentinel-2 satellite images to remove clouds.</p>
+    </section>
+    <section class="card" data-view="sat" data-year="2022">
+      <h2>Summer 2022</h2>
+      <p>A straight, pale line now runs through it. The satellite first saw it in 2021.</p>
+    </section>
+    <section class="card" data-view="sat" data-year="2026">
+      <h2>Summer 2026</h2>
+      <p>The line is greener again. About three-quarters of the lost greenness is back.</p>
+      <p class="note">Measured along 5 km south of Coburn Mountain. Greenness shows plants returning, not mature forest.</p>
+    </section>
+
+    <section class="card" data-view="walk" data-at="700" data-cloud="2016">
+      <h2>Now in laser light</h2>
+      <p>Each dot is a point where a laser pulse bounced back in spring 2016. Brighter dots are taller plants.</p>
+    </section>
+    <section class="card" data-view="walk" data-at="1000" data-cloud="2024">
+      <h2>The same place, fall 2024</h2>
+      <p>The wires and poles are orange. Where forest stands on both sides, the gap between the trees is typically 26 m (85 ft).</p>
+    </section>
+    <section class="card" data-view="walk" data-at="4700" data-cloud="2024">
+      <h2>Most of it looks like this</h2>
+      <p>91% of the length we measured is open under the line. Plants over 3 m tall covered 61% of that strip in 2016 and 5% in 2024.</p>
+      <p>Just beside it, they went from 61% to 71%.</p>
+    </section>
+    <section class="card" data-view="walk" data-at="7960" data-cloud="2024">
+      <h2>Here, the trees still stand</h2>
+      <p>Almost all the trees left under the line are in this one place. It also has the two tallest poles we measured, 50 m and 52 m (164 and 171 ft).</p>
+    </section>
+    <section class="card" data-view="walk" data-at="9150" data-cloud="2024">
+      <h2>The wires stop</h2>
+      <p>In fall 2024, complete wires covered only the first 8.9 km. Beyond this pole, the rest was still missing.</p>
+    </section>
+    <section class="card" data-view="walk" data-at="10250" data-cloud="2024">
+      <h2>984 meters without a pole</h2>
+      <p>The strip is cleared, but the scan found no poles here. It shows what was there on those days, not why.</p>
+    </section>
+    <section class="card" data-view="area" data-year="2026">
+      <h2>One line, many stories</h2>
+      <p>The same project cut a long gap, left some trees standing, and is turning green again.</p>
+    </section>
+  </div>
+</main>
+
+<section class="part film" id="film" aria-labelledby="film-h">
+  <h2 id="film-h">Ride along the line</h2>
+  <p class="lede">A 65-second film of one kilometer, from forest to cleared line. It has no sound.</p>
+  <div class="player">
+    <video controls playsinline preload="none" poster="media/film.jpg">
+      <source src="media/film.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="note">The film downloads (27 MB) only when you press play. Tree positions and heights come from lidar; plant shapes, colors, the order of cutting and the animals are illustrative.</p>
+</section>
+
+<section class="part grows" id="grows" aria-labelledby="grows-h">
+  <h2 id="grows-h">What grows back</h2>
+  <p class="lede">From space, the line turned green again within a few summers. Greenness shows plants returning, not a forest.</p>
+  <figure class="green">
+    <figcaption><b>Summer greenness, 2017–2026</b><span>Sentinel-2 satellite, our measurement along 5 km south of Coburn Mountain. 1 = dense green plants.</span></figcaption>
+    <div class="plot"><svg aria-hidden="true"></svg><div class="tip" hidden></div></div>
+    <details><summary>Show as a table</summary><table><thead><tr><th>Summer</th><th>Under the line</th><th>Forest nearby</th></tr></thead><tbody></tbody></table></details>
+  </figure>
+
+  <h3>Who gains, who loses</h3>
+  <p class="lede">Open, shrubby strips suit some animals and not others. These are studies from elsewhere in New England, and predictions for this line; nobody has yet counted the animals here.</p>
+  <div class="kinds">
+    <article>
+      <p class="tag study">Study elsewhere</p>
+      <h4>Wild bees</h4>
+      <p>Along a power line from Connecticut to New Hampshire, the open strip had about ten times as many bees, and twice as many bee species, as the forest next to it.</p>
+      <p class="from">Wagner &amp; Frye, University of Connecticut, <i>Biological Conservation</i> 2019. <a href="https://today.uconn.edu/?p=154973">Summary</a></p>
+    </article>
+    <article>
+      <p class="tag study">Study elsewhere</p>
+      <h4>Shrubland birds</h4>
+      <p>In western Massachusetts, 4 of 7 shrubland bird species were scarce or absent in narrow corridors. Corridors 50 m or wider did more for them. Here, the gap between tree edges is typically 26 m.</p>
+      <p class="from">King et al., US Forest Service, <i>Biological Conservation</i> 2009. <a href="https://research.fs.usda.gov/treesearch/46881">Paper</a></p>
+    </article>
+    <article>
+      <p class="tag guess">Prediction</p>
+      <h4>Snowshoe hare</h4>
+      <p>Building the line was expected to clear about 258 acres of good hare habitat. Shrubby regrowth may help hares later.</p>
+      <p class="from">US Army Corps of Engineers, Biological Assessment, 2020. <a href="https://www.energy.gov/sites/default/files/2021/01/f82/biological-assessment-2020-06-23.pdf">PDF</a></p>
+    </article>
+    <article>
+      <p class="tag guess">Prediction</p>
+      <h4>Canada lynx</h4>
+      <p>Lynx hunt hares. The federal review found the line “not likely to adversely affect” them.</p>
+      <p class="from">US Army Corps of Engineers, Biological Assessment, 2020. <a href="https://www.energy.gov/sites/default/files/2021/01/f82/biological-assessment-2020-06-23.pdf">PDF</a></p>
+    </article>
+  </div>
+  <blockquote>
+    <p>In 2020 The Nature Conservancy asked for substantial changes to the permit to limit how much the line splits up the forest. It also wrote: “All energy sources have impacts.”</p>
+    <p class="from"><a href="https://www.nature.org/en-us/newsroom/maine-new-england-clean-energy-connect/">The Nature Conservancy, May 2020</a></p>
+  </blockquote>
+</section>
+
+<section class="part how" id="how" aria-labelledby="how-h">
+  <h2 id="how-h">How it was made</h2>
+  <div class="cols">
+    <div>
+      <h3>Method</h3>
+      <ol>
+        <li><b>Laser scans.</b> Two US Geological Survey lidar surveys, spring 2016 and fall 2024: 24 tiles, about 428 million points. Plant height is each point's height above the ground.</li>
+        <li><b>Poles and wires.</b> Poles were found from their crossarms; a hanging-wire curve was fitted in each span and checked against the points the laser really hit.</li>
+        <li><b>Every 10 meters.</b> Along 11.6 km, we measured plant cover in a 16 m strip under the line, and in strips 64–100 m to each side for comparison.</li>
+        <li><b>Satellite.</b> Sentinel-2 images, combined over each summer to remove clouds. Greenness is the standard NDVI index.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Checks</h3>
+      <ul>
+        <li>The two surveys' ground lines up within 4 cm (middle value), so height changes are real.</li>
+        <li>Thinning the 2024 points to the 2016 density barely changes the result (5.2% either way).</li>
+        <li>Using 2 m or 5 m instead of 3 m as “tall” gives 88–94% open instead of 91%.</li>
+        <li>Remeasuring 55 sections a second, independent way gave the same answer within about half a point.</li>
+        <li>The 2024 satellite pictures agree with the 2024 lidar.</li>
+      </ul>
+      <h3>Limits</h3>
+      <ul>
+        <li>Lidar shows what stood on the survey days. It cannot say why trees were cut, or by whom.</li>
+        <li>Beside the line, 11% of the ground with plants over 5 m in 2016 had lost them by 2024, so not every change nearby is the line's.</li>
+        <li>Wildlife findings come from other studies and predictions, not from counts on this line.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Data and credits</h3>
+  <ul class="credits">
+    <li>Lidar and elevation: <a href="https://www.usgs.gov/3d-elevation-program">USGS 3D Elevation Program</a> (surveys ME_Western_2016 and ME_WesternMtns_B24).</li>
+    <li>Satellite: contains modified <a href="https://dataspace.copernicus.eu/">Copernicus Sentinel</a> data, 2017–2026.</li>
+    <li>Route © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. State outlines: US Census Bureau.</li>
+    <li>Film animals adapted from models by Poly by Google (<a href="https://poly.pizza/m/bvsVdF1hLme">bobcat</a>, <a href="https://poly.pizza/m/3vvONbRCuEF">cottontail</a>, <a href="https://poly.pizza/m/42S5XD_3C4O">bumblebee</a>), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Colors changed to stand in for lynx and hare.</li>
+    <li>Map drawn with <a href="https://maplibre.org/">MapLibre GL JS</a> (BSD licence). Font: Schibsted Grotesk (SIL Open Font License).</li>
+    <li>Made with Python, Blender and MapLibre.</li>
+  </ul>
+</section>
+
+<footer>
+  <p class="who">David Tran · <a href="https://davidtran-maps.github.io/portfolio/#contact">Portfolio and contact</a></p>
+  <p>Opening video: plants, colors and cutting order are illustrative; tree positions and heights come from lidar.</p>
+</footer>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="js/points.js"></script>
+<script src="js/main.js"></script>
+<script src="js/green.js"></script>
+</body>
+</html>

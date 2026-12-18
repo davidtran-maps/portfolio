@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Line Through the North Woods: lidar viewer</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2314181c'/><path d='M4 14 12 2' stroke='%23f08a3e' stroke-width='2.5'/></svg>">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="css/embed.css">
+</head>
+<body>
+<!-- A small version of the story for a portfolio page: the real laser points, before and after, in one frame. -->
+<div id="map" role="img" aria-label="3D view of laser points along a new power line in Maine. Use the year buttons to compare 2016 and 2024."></div>
+<video class="still" muted loop playsinline autoplay poster="media/opening.jpg" hidden aria-hidden="true"><source src="media/opening_small.mp4" type="video/mp4"></video>
+
+<div class="title">
+  <p class="kick">3D lidar · western Maine</p>
+  <h1>The Line Through the North Woods</h1>
+  <p class="sub">Real laser points along 11.6 km of a new power line, before and after it was cut.</p>
+</div>
+
+<div class="years" role="group" aria-label="Year of the laser scan">
+  <button type="button" data-year="2016" aria-pressed="true">2016 <span>before</span></button>
+  <button type="button" data-year="2024" aria-pressed="false">2024 <span>after</span></button>
+</div>
+<p class="loading" role="status"></p>
+
+<figure class="walk">
+  <div class="reading"><span class="km"></span><span class="what"></span><a class="full" href="./" target="_top">Full story →</a></div>
+  <div class="chart" tabindex="0" aria-label="Side view of the 11.6 km. Click, or use the arrow keys, to move along the line.">
+    <div class="strips">
+      <div><img src="data/strip_2016.webp" alt=""><span>2016</span></div>
+      <div><img src="data/strip_2024.webp" alt=""><span>2024</span></div>
+    </div>
+    <svg class="side" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="marker"></div>
+  </div>
+  <figcaption><span><i class="k-plants"></i>plants</span><span><i class="k-wires"></i>wires</span><span><i class="k-poles"></i>poles</span>
+    <span class="hint">Click the chart to move along the line · drag the view to turn it</span></figcaption>
+  <p class="credit film-credit">From the film: tree positions and heights come from USGS lidar; shapes and colors are illustrative.</p>
+  <p class="credit lidar-credit">Lidar: USGS 3D Elevation Program, spring 2016 and fall 2024. Ground: contains modified Copernicus Sentinel-2 data (2020, 2024). Map: MapLibre.</p>
+</figure>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="js/points.js"></script>
+<script src="js/embed.js"></script>
+</body>
+</html>
