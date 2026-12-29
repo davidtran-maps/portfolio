@@ -134,7 +134,7 @@
   .story .facts{list-style:none;margin:0;padding:0;}
   .story .facts li{font-size:15px;color:#3a3e34;padding:6px 0;border-bottom:1px solid var(--line);}
   .story .facts b{font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:600;color:var(--ink);margin-right:6px;}
-  @media(max-width:760px){.story .fcopy{grid-template-columns:1fr;} .story iframe{height:420px;}}
+  @media(max-width:760px){.story .fcopy{grid-template-columns:1fr;} .story iframe{height:420px;} .story iframe.tall{height:760px;}}
   .loopfig{margin:20px 0 0;}
   .loopfig video{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:#14181c;}
   .loopfig figcaption{font-size:14px;color:var(--soft);margin-top:10px;}
@@ -202,9 +202,9 @@
   </div>
 
   <div class="story">
-    <div class="fig"><img src="grid-flows/map.jpg" width="2400" height="1560" loading="lazy" style="height:auto;cursor:zoom-in" onclick="openLB(this)" alt="Map of New England&rsquo;s power connections at noon on January 25, 2026. The Phase II line is orange, carrying 551 MW out to Qu&eacute;bec, and NECEC is gray with no flow."></div>
+    <div class="fig"><iframe class="tall" src="https://davidtran-maps.github.io/ne-grid-live/?hour=2026-01-25T17:00Z" title="Interactive map of electricity flowing between New England and its neighbors, hour by hour" loading="lazy" allow="fullscreen"></iframe></div>
     <figure class="loopfig">
-      <figcaption>Screenshot of the interactive map at noon on January 25, 2026, during a winter storm. Orange is power leaving New England and blue is power coming in. Data: ISO New England.</figcaption>
+      <figcaption>The map opens at noon on January 25, 2026, during a winter storm. Drag the timeline to move through the year. Orange is power leaving New England and blue is power coming in. Data: ISO New England.</figcaption>
     </figure>
     <div class="fcopy">
       <div>
@@ -212,6 +212,7 @@
         <h3>NE Grid Flows</h3>
         <p>The power line in the project above started carrying hydropower from Qu&eacute;bec in January 2026. This map follows the electricity on all seven of New England&rsquo;s connections to its neighbors, hour by hour, along the real line routes. I built it to see whether that power arrives on the coldest nights. Qu&eacute;bec was a net supplier on 19 of the 20 coldest. The exception was a January storm, when New England sent power north. The figures cover January 16 to December 15, 2026.</p>
         <div class="tags"><span class="tag">Python</span><span class="tag">MapLibre GL JS</span><span class="tag">JavaScript</span><span class="tag">ISO New England</span><span class="tag">HIFLD</span></div>
+        <div class="links"><a href="https://davidtran-maps.github.io/ne-grid-live/" target="_blank" rel="noopener">Open the full map &rarr;</a><a href="https://github.com/davidtran-maps/ne-grid-live" target="_blank" rel="noopener">Code on GitHub &rarr;</a></div>
       </div>
       <ul class="facts">
         <li><b>19 of 20</b> coldest nights with net imports from Qu&eacute;bec</li>
